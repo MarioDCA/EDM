@@ -33,6 +33,9 @@ p{font-size:clamp(17px,1.7vw,22px);line-height:1.48;color:#e7eaf0;margin:0 0 15p
 .big-number{font-size:clamp(34px,5vw,58px);font-weight:800;color:var(--orange);line-height:1;margin-bottom:8px}
 .pill{display:inline-block;border:1px solid rgba(111,194,179,.55);color:var(--teal);padding:7px 11px;border-radius:30px;font-size:13px;margin:5px 6px 0 0}
 .two{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+.two-photo{grid-template-columns:.55fr 1.45fr}
+.poprad-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.poprad-gallery img{width:100%;height:clamp(200px,36vh,340px);object-fit:cover;background:#0c1420;border-radius:14px;border:1px solid var(--line)}
 .two-aconcagua{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
 .two-book{display:grid;grid-template-columns:1.12fr .88fr;gap:28px;align-items:stretch}
 .book-media-col{display:flex;flex-direction:column;justify-content:flex-end}
@@ -194,6 +197,26 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
   </section>
 
   <!-- 5 -->
+  <section class="slide" data-title="Rojstni kraj">
+   <div class="two two-photo">
+    <div>
+     <div class="kicker kicker-tight">Mladost in korenine</div>
+     <h2>Rojstni kraj</h2>
+     <p class="lead">Tibor Sekelj se je rodil v Spiški Soboti (Spišská Sobota), ki je danes del mesta Poprad na Slovaškem.</p>
+    </div>
+    <div>
+     <div class="poprad-gallery">
+      <img src="Sekelj/Poprad_1.jpg" alt="" onerror="this.style.display='none';">
+      <img src="Sekelj/Poprad_2.jpg" alt="" onerror="this.style.display='none';">
+      <img src="Sekelj/Poprad_3.jpg" alt="" onerror="this.style.display='none';">
+      <img src="Sekelj/Poprad_4.jpg" alt="" onerror="this.style.display='none';">
+     </div>
+     <div class="gallery-footer-label">Spišská Sobota danes, del mesta Poprad</div>
+    </div>
+   </div>
+  </section>
+
+  <!-- 6 -->
   <section class="slide" data-title="Kikinda, Nikšić in Zagreb">
    <div class="kicker">Šolanje in odraščanje</div>
    <h2>Od Kikinde in Nikšića do Zagreba</h2>
@@ -209,7 +232,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 6 -->
+  <!-- 7 -->
   <section class="slide" data-title="Kraji bivanja">
    <div class="two-book">
     <div>
@@ -240,7 +263,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 7 -->
+  <!-- 8 -->
   <section class="slide" data-title="Leta 1939: odhod v Argentino">
    <div class="kicker">Začetek poti</div>
    <h2>Leta 1939: odhod v Argentino</h2>
@@ -252,7 +275,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 8 -->
+  <!-- 9 -->
   <section class="slide" data-title="Fotografije Buenos Airesa">
    <div class="buenos-gallery-page">
     <img src="Sekelj/Buenos_Aires_1940.jpg" alt="Buenos Aires – pristanišče in Luna Park" onerror="this.style.display='none';">
@@ -263,7 +286,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    <div class="gallery-footer-label">Buenos Aires, Argentina, 1939, 1940 že takrat milijonsko mesto s približno 2,4 milijona prebivalcev.</div>
   </section>
 
-  <!-- 9 -->
+  <!-- 10 -->
   <section class="slide" data-title="Aconcagua (1944)">
    <div class="kicker">Gore in preizkušnje</div>
    <h2>Zgodovinska odprava na Aconcaguo (1944)</h2>
@@ -294,7 +317,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 10 -->
+  <!-- 11 -->
   <section class="slide" data-title="Vihar nad Aconcaguo">
    <div class="two-book">
     <div>
@@ -325,7 +348,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 11 -->
+  <!-- 12 -->
   <section class="slide" data-title="Fotografije z Aconcague">
    <div class="aconcagua-gallery-page">
     <img src="Sekelj/Aconcagua_01.jpg" alt="" onerror="this.style.display='none';">
@@ -338,7 +361,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    <div class="gallery-footer-label">Nekaj fotografij iz odprave na Aconcagvo</div>
   </section>
 
-  <!-- 12 -->
+  <!-- 13 -->
   <section class="slide" data-title="Odprave po Ameriki (1939–1954)">
    <div class="kicker">Odprave v Južni in Srednji Ameriki</div>
    <h2>Kje vse je bil v letih 1939–1954</h2>
@@ -351,7 +374,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 13 -->
+  <!-- 14 -->
   <section class="slide" data-title="Odprave v Južni Ameriki in Amazoniji">
    <div class="kicker">Južna Amerika · 1939–1954</div>
    <h2>Tibor Sekelj med plemeni</h2>
@@ -362,7 +385,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    <div class="gallery-footer-label">Nekaj utrinkov iz Amazonije</div>
   </section>
 
-  <!-- 14 -->
+  <!-- 15 -->
   <section class="slide" data-title="Vrnitev v Jugoslavijo (1954)">
    <div class="kicker">Vrnitev in odmev</div>
    <h2>Leta 1954: vrnitev v Jugoslavijo in Beograd</h2>
@@ -373,7 +396,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 15 -->
+  <!-- 16 -->
   <section class="slide" data-title="1956–1957: Indija, Kitajska, Nepal">
    <div class="kicker">1956–1957 · Azija</div>
    <h2>Indija, Kitajska in Nepal</h2>
@@ -384,7 +407,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 16 -->
+  <!-- 17 -->
   <section class="slide" data-title="Nepal odpira vrata in pot po Indiji">
    <div class="kicker">1957–1959 · Knjiga in Indija</div>
    <h2>Nepalo malfermas la pordon in pot po Indiji</h2>
@@ -395,7 +418,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 17 -->
+  <!-- 18 -->
   <section class="slide" data-title="1958–1960: Vinoba Bhave, Japonska, Šrilanka">
    <div class="two-book">
     <div>
@@ -418,7 +441,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
     
-  <!-- 18 -->
+  <!-- 19 -->
   <section class="slide" data-title="1961–1963: Maroko in Karavana prijateljstva">
    <div class="kicker">1961–1963 · Afrika</div>
    <h2>Maroko in »Karavano de Amikeco«</h2>
@@ -429,7 +452,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 19 -->
+  <!-- 20 -->
   <section class="slide" data-title="1965–1966: Rusija, Japonska, Mongolija, Evropa">
    <div class="kicker">1965–1966 · Sibirija, Mongolija in Evropa</div>
    <h2>Od Tokia in Mongolije do Evrope</h2>
@@ -440,7 +463,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 20 -->
+  <!-- 21 -->
   <section class="slide" data-title="1970: Avstralija, Nova Zelandija, Nova Gvineja">
    <div class="kicker">1970 · Oceanija</div>
    <h2>Avstralija, Nova Zelandija in Nova Gvineja</h2>
@@ -451,7 +474,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 21 -->
+  <!-- 22 -->
   <section class="slide" data-title="Papua Nova Gvineja">
    <div class="kicker">Oceanija · 1970</div>
    <h2>Papua Nova Gvineja</h2>
@@ -463,7 +486,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    <div class="gallery-footer-label">Papua Nova Gvineja</div>
   </section>
 
-  <!-- 22 -->
+  <!-- 23 -->
   <section class="slide" data-title="1972–1980: Severna Amerika, Rusija, Uzbekistan, Nigerija, Ekvador">
    <div class="kicker">1972–1980 · Mednarodna srečanja in odprave</div>
    <h2>Od Chicaga in Leningrada do Ekvadorja</h2>
@@ -474,7 +497,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 23 -->
+  <!-- 24 -->
   <section class="slide" data-title="Zbiranje predmetov (1970)">
    <div class="kicker">Muzejske zbirke</div>
    <h2>Popotnik, ki je zbiral tudi predmete</h2>
@@ -486,7 +509,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    <p class="small note">Etnografski muzej v Zagrebu je leta 2022 pripravil razstavo »Tibor Sekelj u Okeaniji«.</p>
   </section>
 
-  <!-- 24 -->
+  <!-- 25 -->
   <section class="slide" data-title="Muzejska zbirka">
    <div class="kicker">Muzejske zbirke</div>
    <h2>Predmeti iz zbirk</h2>
@@ -498,7 +521,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    <div class="gallery-footer-label">Muzejska zbirka</div>
   </section>
 
-  <!-- 25 -->
+  <!-- 26 -->
   <section class="slide" data-title="Esperanto: most med ljudmi">
    <div class="kicker">Esperanto</div>
    <h2>Jezik kot most med ljudmi</h2>
@@ -509,7 +532,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 26 -->
+  <!-- 27 -->
   <section class="slide" data-title="Esperanto in večjezičnost">
    <div class="kicker">Jezikovna radovednost</div>
    <h2>Od lokalnih govorov do mednarodnega jezika</h2>
@@ -521,7 +544,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 27 -->
+  <!-- 28 -->
   <section class="slide" data-title="Pisatelj in knjige">
    <div class="kicker">Pisatelj</div>
    <h2>Potovanja, ki so postala knjige</h2>
@@ -565,7 +588,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    <p class="small note">Njegova dela so izhajala v več jezikih – med drugim v španščini, esperantu in različnih jezikih jugoslovanskega prostora.</p>
   </section>
 
-  <!-- 28 -->
+  <!-- 29 -->
   <section class="slide" data-title="Kumevava, sin pragozda">
    <div class="kicker kicker-tight">Mladinski pustolovski roman · 1979</div>
    <h2 style="margin-bottom:10px">Kumevava, sin pragozda</h2>
@@ -582,7 +605,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 29 -->
+  <!-- 30 -->
   <section class="slide" data-title="Kumevava (1/2): Zgodba v pragozdu">
    <div class="two-book">
     <div>
@@ -605,7 +628,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 30 -->
+  <!-- 31 -->
   <section class="slide" data-title="Kumevava (2/2): Prijateljstvo in sporočilo">
    <div class="kicker kicker-tight">Kumevava · 2 / 2</div>
    <h2 style="margin-bottom:10px">Dogodivščine in glavno sporočilo knjige</h2>
@@ -623,7 +646,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 31 -->
+  <!-- 32 -->
   <section class="slide" data-title="Muzejski strokovnjak">
    <div class="kicker">Muzejski strokovnjak</div>
    <h2>Od raziskovalca do direktorja muzeja</h2>
@@ -635,14 +658,14 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 32 -->
+  <!-- 33 -->
   <section class="slide" data-title="Njegov pogled na svet">
    <div class="kicker">Njegov pogled na svet</div>
    <div class="quote">»V resnici so razlike med nami le površinske.«<small>Misli Tibora Sekelja, povzeto po njegovem zapisu na portalu Putnici</small></div>
    <p class="lead" style="margin-top:30px">Potovanja zanj niso bila samo premikanje iz kraja v kraj. Želel je razumeti ljudi – njihove navade, razmišljanje in način življenja.</p>
   </section>
 
-  <!-- 33 -->
+  <!-- 34 -->
   <section class="slide" data-title="Zaključek">
    <div class="kicker">Zaključek</div>
    <h2>Zakaj se ga še spominjamo?</h2>
@@ -656,7 +679,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    <p class="small note">Tibor Sekelj · 14. februar 1912 – 20. september 1988 (v virih se datum smrti ponekod razlikuje).</p>
   </section>
 
-  <!-- 34 -->
+  <!-- 35 -->
   <section class="slide" data-title="Video za predavanje">
    <div class="kicker kicker-tight">Video za predavanje</div>
    <h2 style="margin-bottom:12px">Naj spregovori tudi slika</h2>
