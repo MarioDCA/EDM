@@ -41,6 +41,9 @@ p{font-size:clamp(17px,1.7vw,22px);line-height:1.48;color:#e7eaf0;margin:0 0 15p
 .book-media-col{display:flex;flex-direction:column;justify-content:flex-end}
 .aconcagua-gallery-page{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%}
 .aconcagua-gallery-page img{width:100%;height:260px;object-fit:cover;background:#0c1420;border-radius:14px;border:1px solid var(--line)}
+.muzea-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%}
+.muzea-gallery img{width:100%;height:clamp(260px,52vh,520px);object-fit:contain;background:#0c1420;border-radius:14px;border:1px solid var(--line)}
+@media(max-width:700px){.muzea-gallery{grid-template-columns:1fr}.muzea-gallery img{height:auto;max-height:340px}}
 .buenos-gallery-page{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%}
 .buenos-gallery-page img{width:100%;height:265px;object-fit:cover;background:#0c1420;border-radius:14px;border:1px solid var(--line)}
 .gallery-footer-label{text-align:center;margin-top:16px;font-size:clamp(16px,1.5vw,20px);color:var(--muted);letter-spacing:.04em}
@@ -210,9 +213,9 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
     <div>
      <div class="poprad-gallery">
       <img src="Sekelj/Poprad_1.jpg" alt="" onerror="this.style.display='none';">
-      <img src="Sekelj/Square_of_Spisska_Sobota_6.jpg" alt="" onerror="this.style.display='none';">
-      <img src="Sekelj/Square_of_Spisska_Sobota_8.jpg" alt="" onerror="this.style.display='none';">
-      <img src="Sekelj/Square_of_Spisska_Sobota_9.jpg" alt="" onerror="this.style.display='none';">
+      <img src="Sekelj/Poprad_2.jpg" alt="" onerror="this.style.display='none';">
+      <img src="Sekelj/Poprad_3.jpg" alt="" onerror="this.style.display='none';">
+      <img src="Sekelj/Poprad_4.jpg" alt="" onerror="this.style.display='none';">
      </div>
      <div class="gallery-footer-label">Spišská Sobota hodiaŭ (malnova urbokerno), parto de la urbo Poprad</div>
     </div>
@@ -516,7 +519,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
   <section class="slide" data-title="Muzea kolekto">
    <div class="kicker">Muzeaj kolektoj</div>
    <h2>Objektoj el la kolektoj</h2>
-   <div class="aconcagua-gallery-page" style="margin-top:12px">
+   <div class="muzea-gallery" style="margin-top:12px">
     <img src="Sekelj/Zbirka_1-5.jpg" alt="Muzea kolekto – objekto 1" onerror="this.style.display='none';">
     <img src="Sekelj/Zbirka_4-5.jpg" alt="Muzea kolekto – objekto 2" onerror="this.style.display='none';">
     <img src="Sekelj/Zbirka_6-4.jpg" alt="Muzea kolekto – objekto 3" onerror="this.style.display='none';">
