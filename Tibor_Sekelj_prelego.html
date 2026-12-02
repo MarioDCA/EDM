@@ -18,6 +18,11 @@ body{overflow:hidden}
 .slide{display:none;width:min(1120px,100%);min-height:min(650px,100%);animation:fade .25s ease}
 .slide.active{display:flex;flex-direction:column;justify-content:center}
 @keyframes fade{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pojavi{from{opacity:0}to{opacity:1}}
+.slide[data-stagger] img{opacity:0}
+.slide.active[data-stagger] img{animation:pojavi 2s ease-in-out var(--zak,0s) both}
+@media print{.slide[data-stagger] img{opacity:1!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){.slide[data-stagger] img{opacity:1!important;animation:none!important}}
 .kicker{color:var(--teal);text-transform:uppercase;letter-spacing:.14em;font-size:clamp(16px,1.5vw,22px);font-weight:bold;margin-bottom:18px}
 .kicker-tight{margin-bottom:8px}
 h1{font-size:clamp(42px,7vw,86px);line-height:.98;letter-spacing:-.045em;margin:0 0 22px;max-width:900px}
@@ -165,7 +170,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
   </section>
 
   <!-- 3 -->
-  <section class="slide" data-title="Kiu li estis?">
+  <section class="slide" data-stagger data-title="Kiu li estis?">
    <div class="two">
     <div>
      <div class="kicker kicker-tight">Kiu li estis?</div>
@@ -203,7 +208,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
   </section>
 
   <!-- 5 -->
-  <section class="slide" data-title="Naskiĝloko">
+  <section class="slide" data-stagger data-title="Naskiĝloko">
    <div class="two two-photo">
     <div>
      <div class="kicker kicker-tight">Komenco de la vivo</div>
@@ -213,9 +218,9 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
     <div>
      <div class="poprad-gallery">
       <img src="Sekelj/Poprad_1.jpg" alt="" onerror="this.style.display='none';">
-      <img src="Sekelj/Poprad_2.jpg" alt="" onerror="this.style.display='none';">
-      <img src="Sekelj/Poprad_3.jpg" alt="" onerror="this.style.display='none';">
-      <img src="Sekelj/Poprad_4.jpg" alt="" onerror="this.style.display='none';">
+      <img src="Sekelj/Square_of_Spisska_Sobota_6.jpg" alt="" onerror="this.style.display='none';">
+      <img src="Sekelj/Square_of_Spisska_Sobota_8.jpg" alt="" onerror="this.style.display='none';">
+      <img src="Sekelj/Square_of_Spisska_Sobota_9.jpg" alt="" onerror="this.style.display='none';">
      </div>
      <div class="gallery-footer-label">La malnova urbokerno de Spišská Sobota</div>
     </div>
@@ -258,10 +263,10 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
     </div>
     <div class="book-media-col">
      <div class="photo-box photo-box-book photo-box-book-tall">
-      <img src="Sekelj/Tibor_Sekelj_loĝlokoj_en_Eŭropo.png" alt="Loĝlokoj de Tibor Sekelj en Eŭropo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <img src="Sekelj/Tibor_Sekelj_loĝlokoj_eo.png" alt="Loĝlokoj de Tibor Sekelj" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-placeholder" style="display:none">
        <b>Bildo ne troviĝas</b>
-       <span>Kontrolu, ĉu ekzistas dosiero <code>Sekelj/Tibor_Sekelj_loĝlokoj_en_Eŭropo.png</code> rilate al tiu ĉi HTML-dosiero.</span>
+       <span>Kontrolu, ĉu ekzistas dosiero <code>Sekelj/Tibor_Sekelj_loĝlokoj_eo.png</code> rilate al tiu ĉi HTML-dosiero.</span>
       </div>
       <div class="caption">Loĝlokoj de Tibor Sekelj en Eŭropo</div>
      </div>
@@ -282,7 +287,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
   </section>
 
   <!-- 9 -->
-  <section class="slide" data-title="Fotoj de Bonaero">
+  <section class="slide" data-stagger data-title="Fotoj de Bonaero">
    <div class="buenos-gallery-page">
     <img src="Sekelj/Buenos_Aires_1940.jpg" alt="Bonaero – haveno kaj Luna Park" onerror="this.style.display='none';">
     <img src="Sekelj/Argentina_02.jpg" alt="Bonaero – avenuo kun obelisko" onerror="this.style.display='none';">
@@ -355,7 +360,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
   </section>
 
   <!-- 12 -->
-  <section class="slide" data-title="Fotoj de Aconcagua">
+  <section class="slide" data-stagger data-title="Fotoj de Aconcagua">
    <div class="aconcagua-gallery-page">
     <img src="Sekelj/Aconcagua_01.jpg" alt="" onerror="this.style.display='none';">
     <img src="Sekelj/Aconcagua_02.jpg" alt="" onerror="this.style.display='none';">
@@ -381,7 +386,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
   </section>
 
   <!-- 14 -->
-  <section class="slide" data-title="Ekspedicioj en Sudameriko kaj Amazonio">
+  <section class="slide" data-stagger data-title="Ekspedicioj en Sudameriko kaj Amazonio">
    <div class="kicker">Sudameriko · 1939–1954</div>
    <h2>Tibor Sekelj inter la tribaj popoloj</h2>
    <div class="aconcagua-gallery-page" style="margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))">
@@ -481,7 +486,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
   </section>
 
   <!-- 22 -->
-  <section class="slide" data-title="Papuo-Nov-Gvineo">
+  <section class="slide" data-stagger data-title="Papuo-Nov-Gvineo">
    <div class="kicker">Oceanio · 1970</div>
    <h2>Papuo-Nov-Gvineo</h2>
    <div class="aconcagua-gallery-page" style="margin-top:12px">
@@ -516,7 +521,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
   </section>
 
   <!-- 25 -->
-  <section class="slide" data-title="Muzea kolekto" style="width:min(1344px,100%)">
+  <section class="slide" data-stagger data-title="Muzea kolekto" style="width:min(1344px,100%)">
    <div class="kicker">Muzeaj kolektoj</div>
    <h2>Objektoj el la kolektoj</h2>
    <div class="muzea-gallery" style="margin-top:12px">
@@ -798,6 +803,12 @@ document.addEventListener('keydown',e=>{
 });
 
 show(0);
+</script>
+<script>
+/* Počasno zaporedno prikazovanje fotografij na izbranih slednicah (razmik med fotografijami 1,4 sekunde) */
+document.querySelectorAll('.slide[data-stagger]').forEach(function(sl){
+  sl.querySelectorAll('img').forEach(function(img,i){img.style.setProperty('--zak',(0.6+i*1.4)+'s');});
+});
 </script>
 </body>
 </html>
