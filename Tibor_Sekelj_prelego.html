@@ -20,7 +20,7 @@ body{overflow:hidden}
 @keyframes fade{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes pojavi{from{opacity:0}to{opacity:1}}
 .slide[data-stagger] img{opacity:0}
-.slide.active[data-stagger] img{animation:pojavi 2s ease-in-out var(--zak,0s) both}
+.slide.active[data-stagger] img{animation:pojavi 1.3s ease-in-out var(--zak,0s) both}
 @media print{.slide[data-stagger] img{opacity:1!important;animation:none!important}}
 @media (prefers-reduced-motion:reduce){.slide[data-stagger] img{opacity:1!important;animation:none!important}}
 .kicker{color:var(--teal);text-transform:uppercase;letter-spacing:.14em;font-size:clamp(16px,1.5vw,22px);font-weight:bold;margin-bottom:18px}
@@ -268,7 +268,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
        <b>Bildo ne troviĝas</b>
        <span>Kontrolu, ĉu ekzistas dosiero <code>Sekelj/Tibor_Sekelj_loĝlokoj_eo.png</code> rilate al tiu ĉi HTML-dosiero.</span>
       </div>
-      <div class="caption">Loĝlokoj de Tibor Sekelj en Eŭropo</div>
+      <div class="caption">Loĝlokoj de Tibor Sekelj</div>
      </div>
     </div>
    </div>
@@ -805,9 +805,9 @@ document.addEventListener('keydown',e=>{
 show(0);
 </script>
 <script>
-/* Počasno zaporedno prikazovanje fotografij na izbranih slednicah (razmik med fotografijami 1,4 sekunde) */
+/* Počasno zaporedno prikazovanje fotografij na izbranih slednicah (razmik med fotografijami 0,8 sekunde) */
 document.querySelectorAll('.slide[data-stagger]').forEach(function(sl){
-  sl.querySelectorAll('img').forEach(function(img,i){img.style.setProperty('--zak',(0.6+i*1.4)+'s');});
+  sl.querySelectorAll('img').forEach(function(img,i){img.style.setProperty('--zak',(0.3+i*0.8)+'s');});
 });
 </script>
 </body>

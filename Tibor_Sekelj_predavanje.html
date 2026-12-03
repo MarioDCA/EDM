@@ -20,7 +20,7 @@ body{overflow:hidden}
 @keyframes fade{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes pojavi{from{opacity:0}to{opacity:1}}
 .slide[data-stagger] img{opacity:0}
-.slide.active[data-stagger] img{animation:pojavi 2s ease-in-out var(--zak,0s) both}
+.slide.active[data-stagger] img{animation:pojavi 1.3s ease-in-out var(--zak,0s) both}
 @media print{.slide[data-stagger] img{opacity:1!important;animation:none!important}}
 @media (prefers-reduced-motion:reduce){.slide[data-stagger] img{opacity:1!important;animation:none!important}}
 .kicker{color:var(--teal);text-transform:uppercase;letter-spacing:.14em;font-size:clamp(16px,1.5vw,22px);font-weight:bold;margin-bottom:18px}
@@ -212,9 +212,9 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
     <div>
      <div class="poprad-gallery">
       <img src="Sekelj/Poprad_1.jpg" alt="" onerror="this.style.display='none';">
-      <img src="Sekelj/Poprad_2.jpg" alt="" onerror="this.style.display='none';">
-      <img src="Sekelj/Poprad_3.jpg" alt="" onerror="this.style.display='none';">
-      <img src="Sekelj/Poprad_4.jpg" alt="" onerror="this.style.display='none';">
+      <img src="Sekelj/Square_of_Spisska_Sobota_6.jpg" alt="" onerror="this.style.display='none';">
+      <img src="Sekelj/Square_of_Spisska_Sobota_8.jpg" alt="" onerror="this.style.display='none';">
+      <img src="Sekelj/Square_of_Spisska_Sobota_9.jpg" alt="" onerror="this.style.display='none';">
      </div>
      <div class="gallery-footer-label">Staro mestno jedro kraja Spišská Sobota</div>
     </div>
@@ -257,12 +257,12 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
     </div>
     <div class="book-media-col">
      <div class="photo-box photo-box-book photo-box-book-tall">
-      <img src="Sekelj/Tibor_Sekelj_loĝlokoj_sl.png" alt="Kraji bivanja Tiborja Sekelja v Evropi" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <img src="Sekelj/Tibor_Sekelj_loĝlokoj_sl.png" alt="Kraji bivanja Tiborja Sekelja" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-placeholder" style="display:none">
        <b>Slika ni najdena</b>
        <span>Preveri, ali obstaja datoteka <code>Sekelj/Tibor_Sekelj_loĝlokoj_sl.png</code> glede na to HTML-datoteko.</span>
       </div>
-      <div class="caption">Kraji bivanja Tiborja Sekelja v Evropi</div>
+      <div class="caption">Kraji bivanja Tiborja Sekelja</div>
      </div>
     </div>
    </div>
@@ -799,9 +799,9 @@ document.addEventListener('keydown',e=>{
 show(0);
 </script>
 <script>
-/* Počasno zaporedno prikazovanje fotografij na izbranih slednicah (razmik med fotografijami 1,4 sekunde) */
+/* Počasno zaporedno prikazovanje fotografij na izbranih slednicah (razmik med fotografijami 0,8 sekunde) */
 document.querySelectorAll('.slide[data-stagger]').forEach(function(sl){
-  sl.querySelectorAll('img').forEach(function(img,i){img.style.setProperty('--zak',(0.6+i*1.4)+'s');});
+  sl.querySelectorAll('img').forEach(function(img,i){img.style.setProperty('--zak',(0.3+i*0.8)+'s');});
 });
 </script>
 </body>
