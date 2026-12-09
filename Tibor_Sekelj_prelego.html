@@ -41,6 +41,14 @@ p{font-size:clamp(17px,1.7vw,22px);line-height:1.48;color:#e7eaf0;margin:0 0 15p
 .two-photo{grid-template-columns:.55fr 1.45fr}
 .poprad-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .poprad-gallery img{width:100%;height:clamp(200px,36vh,340px);object-fit:cover;background:#0c1420;border-radius:14px;border:1px solid var(--line)}
+.poprad-gallery img:first-child{cursor:zoom-in}
+.poprad-gallery img:first-child:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.image-lightbox{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px);background:rgba(5,10,18,.94);cursor:zoom-out}
+.image-lightbox.open{display:flex}
+.lightbox-content{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:96vw;max-height:94vh}
+.image-lightbox img{display:block;max-width:96vw;max-height:82vh;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 20px 70px rgba(0,0,0,.65);cursor:default}
+.lightbox-caption{margin:0;color:#fff;font-size:clamp(15px,1.5vw,20px);line-height:1.35;text-align:center;font-weight:600;max-width:90vw}
+.image-lightbox button{position:absolute;top:14px;right:18px;width:46px;height:46px;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:#24364d;color:#fff;font-size:28px;line-height:1;cursor:pointer}
 .two-aconcagua{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
 .two-book{display:grid;grid-template-columns:1.12fr .88fr;gap:28px;align-items:stretch}
 .book-media-col{display:flex;flex-direction:column;justify-content:flex-end}
@@ -730,6 +738,14 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
  </footer>
 </div>
 
+<div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="Pliigita mapo de Poprad">
+ <button type="button" id="closeImageLightbox" aria-label="Fermi la pligrandigitan bildon">×</button>
+ <div class="lightbox-content">
+  <img id="lightboxImage" src="" alt="Mapo de Poprad">
+  <p class="lightbox-caption">La nuna Poprad; la ruĝe ĉirkaŭita areo estas Spišská Sobota.</p>
+ </div>
+</div>
+
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
  <div class="drawer-panel">
   <div class="drawer-head">
@@ -745,7 +761,34 @@ const slides=[...document.querySelectorAll('.slide')];
 const dotsBox=document.getElementById('dots');
 const tocList=document.getElementById('tocList');
 const drawer=document.getElementById('drawer');
+const imageLightbox=document.getElementById('imageLightbox');
+const lightboxImage=document.getElementById('lightboxImage');
+const popradMap=document.querySelector('.poprad-gallery img:first-child');
 let current=0;
+
+function openImageLightbox(){
+ if(!popradMap)return;
+ lightboxImage.src=popradMap.src;
+ lightboxImage.alt=popradMap.alt||'Mapo de Poprad';
+ imageLightbox.classList.add('open');
+ document.getElementById('closeImageLightbox').focus();
+}
+function closeImageLightbox(){
+ imageLightbox.classList.remove('open');
+ lightboxImage.removeAttribute('src');
+ popradMap?.focus();
+}
+if(popradMap){
+ popradMap.tabIndex=0;
+ popradMap.setAttribute('role','button');
+ popradMap.setAttribute('aria-label','Pligrandigi la mapon de Poprad');
+ popradMap.addEventListener('click',openImageLightbox);
+ popradMap.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();openImageLightbox();}
+ });
+}
+document.getElementById('closeImageLightbox').addEventListener('click',closeImageLightbox);
+imageLightbox.addEventListener('click',e=>{if(e.target===imageLightbox)closeImageLightbox();});
 
 slides.forEach((s,i)=>{
  const title=s.dataset.title||('Lumbildo '+(i+1));
@@ -792,6 +835,10 @@ document.getElementById('full').onclick=()=>{
 };
 
 document.addEventListener('keydown',e=>{
+ if(imageLightbox.classList.contains('open')){
+  if(e.key==='Escape'){e.preventDefault();closeImageLightbox();}
+  return;
+ }
  if(e.key==='Escape'&&drawer.classList.contains('open')){closeDrawer();return;}
  if(drawer.classList.contains('open'))return;
  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(current+1);}
