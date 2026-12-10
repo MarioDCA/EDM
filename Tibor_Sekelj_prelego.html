@@ -32,6 +32,10 @@ p{font-size:clamp(17px,1.7vw,22px);line-height:1.48;color:#e7eaf0;margin:0 0 15p
 .lead{font-size:clamp(17px,1.65vw,22px);line-height:1.42;color:#fff;max-width:1080px}
 .small{font-size:14px;color:var(--muted);line-height:1.45}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.kikinda-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch;margin-top:18px}
+.kikinda-photo{display:flex;align-items:center;justify-content:center;min-height:300px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.kikinda-photo img{display:block;width:100%;max-height:58vh;object-fit:contain;border-radius:12px}
+.kikinda-photo .photo-placeholder{width:100%}
 .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
 .card p{font-size:clamp(15px,1.35vw,19px);margin:0;color:#dce3eb;max-width:none}
@@ -41,6 +45,14 @@ p{font-size:clamp(17px,1.7vw,22px);line-height:1.48;color:#e7eaf0;margin:0 0 15p
 .two-photo{grid-template-columns:.55fr 1.45fr}
 .poprad-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .poprad-gallery img{width:100%;height:clamp(200px,36vh,340px);object-fit:cover;background:#0c1420;border-radius:14px;border:1px solid var(--line)}
+.poprad-gallery img:first-child{cursor:zoom-in}
+.poprad-gallery img:first-child:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.image-lightbox{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px);background:rgba(5,10,18,.94);cursor:zoom-out}
+.image-lightbox.open{display:flex}
+.lightbox-content{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:96vw;max-height:94vh}
+.image-lightbox img{display:block;max-width:96vw;max-height:82vh;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 20px 70px rgba(0,0,0,.65);cursor:default}
+.lightbox-caption{margin:0;color:#fff;font-size:clamp(15px,1.5vw,20px);line-height:1.35;text-align:center;font-weight:600;max-width:90vw}
+.image-lightbox button{position:absolute;top:14px;right:18px;width:46px;height:46px;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:#24364d;color:#fff;font-size:28px;line-height:1;cursor:pointer}
 .two-aconcagua{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
 .two-book{display:grid;grid-template-columns:1.12fr .88fr;gap:28px;align-items:stretch}
 .book-media-col{display:flex;flex-direction:column;justify-content:flex-end}
@@ -122,7 +134,9 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
 @media(max-width:700px){
  .stage{align-items:flex-start;padding:22px 18px}
  .slide{min-height:0}
- .grid,.two,.two-aconcagua,.two-book{grid-template-columns:1fr}
+ .grid,.two,.two-aconcagua,.two-book,.kikinda-layout{grid-template-columns:1fr}
+ .kikinda-photo{min-height:0}
+ .kikinda-photo img{max-height:42vh}
  .aconcagua-gallery-page,.buenos-gallery-page{grid-template-columns:repeat(2,minmax(0,1fr))}
  .aconcagua-gallery-page img,.buenos-gallery-page img{height:160px}
  .who-gallery img{height:170px}
@@ -228,22 +242,44 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
   </section>
 
   <!-- 6 -->
-  <section class="slide" data-title="Kikinda, Nikšić kaj Zagrebo">
+  <section class="slide" data-title="Kikinda">
    <div class="kicker">Lernejaj jaroj kaj kreskado</div>
-   <h2>De Kikinda kaj Nikšić ĝis Zagrebo</h2>
-   <div class="grid">
+   <h2>Kikinda (1922)</h2>
+   <div class="kikinda-layout">
     <div class="card">
      <h3>Kikinda (1922)</h3>
      <p>La familio translokiĝis en 1922 al Kikinda (Кикинда), Serbio, Jugoslavio, kie Tibor lernis la serbokroatan; tiam li lernis ankaŭ la francan kaj eĉ instruis siajn samaĝulojn, estante nur kelkajn lecionojn antaŭ ili. Tiun lingvon li perfektigis ĉe franca instruistino; ekde tiam li lernis novan lingvon proksimume ĉiun kvaran jaron. En Kikinda li finis la bazlernejon.</p>
     </div>
-    <div class="card">
-     <h3>Nikšić (1926) kaj Zagrebo (1929–1939)</h3>
-     <p>La familio en 1926 translokiĝis al Nikšić (Никшић), Montenegro, kie li finis la gimnazion. Jam en la mezlernejo li ekamis montgrimpadon kaj piede trairis la tutan Montenegron. En 1929 li enskribiĝis en la universitaton por studi juron en Zagrebo (Kroatio), kie en 1933 li diplomiĝis kiel unu el la tri plej junaj studentoj. En tiuj jaroj li lernis ankaŭ pentradon, skulptadon kaj ĵurnalistan laboron, per kiu li komencis vivteni sin. Interalie li lernis la internacian lingvon Esperanto. En 1937 li komencis labori en Zagrebo kiel filmdramaturgo.</p>
+    <div class="kikinda-photo">
+     <img src="Sekelj/Velika-Kikinda.jpg" alt="Kikinda" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+     <div class="photo-placeholder" style="display:none">
+      <b>Bildo ne troviĝas</b>
+      <span>Kontrolu, ĉu dosiero <code>Sekelj/Velika-Kikinda.jpg</code> troviĝas en dosierujo Sekelj apud la HTML-dosiero.</span>
+     </div>
     </div>
    </div>
   </section>
 
   <!-- 7 -->
+  <section class="slide" data-title="Nikšić kaj Zagrebo">
+   <div class="kicker">Lernejaj jaroj kaj kreskado</div>
+   <h2>Nikšić (1926) kaj Zagrebo (1929–1939)</h2>
+   <div class="kikinda-layout">
+    <div class="card">
+     <h3>Nikšić (1926) kaj Zagrebo (1929–1939)</h3>
+     <p>La familio en 1926 translokiĝis al Nikšić (Никшић), Montenegro, kie li finis la gimnazion. Jam en la mezlernejo li ekamis montgrimpadon kaj piede trairis la tutan Montenegron. En 1929 li enskribiĝis en la universitaton por studi juron en Zagrebo (Kroatio), kie en 1933 li diplomiĝis kiel unu el la tri plej junaj studentoj. En tiuj jaroj li lernis ankaŭ pentradon, skulptadon kaj ĵurnalistan laboron, per kiu li komencis vivteni sin. Interalie li lernis la internacian lingvon Esperanto. En 1937 li komencis labori en Zagrebo kiel filmdramaturgo.</p>
+    </div>
+    <div class="kikinda-photo">
+     <img src="Sekelj/Nikšić.jpg" alt="Nikšić" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+     <div class="photo-placeholder" style="display:none">
+      <b>Bildo ne troviĝas</b>
+      <span>Kontrolu, ĉu dosiero <code>Sekelj/Nikšić.jpg</code> troviĝas en dosierujo Sekelj apud tiu HTML-dosiero.</span>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- 8 -->
   <section class="slide" data-title="Loĝlokoj">
    <div class="two-book">
     <div>
@@ -279,7 +315,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    <div class="kicker">Komenco de la vojo</div>
    <h2>1939: foriro al Argentino</h2>
    <p class="lead">Al Bonaero li iris kiel ĵurnalisto. Tie li restis proksimume dek kvin jarojn – kaj lia vivo fariĝis serio de ekspedicioj, esploroj kaj libroj.</p>
-   <p>La plej verŝajna kialo de lia foriro al Argentino estis la juda deveno de la familio Sekelj. Dum la holokaŭsto postvivis nur Tibor kaj lia frato Antonije.</p>
+   <p>Tibor Sekelj alvenis en Argentinon la 19-an de aŭgusto 1939 kiel korespondanto de ĵurnalo Hrvatski dnevnik el Zagrebo, por raporti pri la tieaj jugoslavaj elmigrintoj. Kiel konvinkita pacifisto, li antaŭsentis la proksimiĝantan Duan Mondmiliton kaj deziris eviti ĝin forirante al fora lando. Dum la holokaŭsto postvivis nur Tibor kaj lia frato Antonije.</p>
    <div class="grid">
     <div class="card"><div class="big-number">1939</div><h3>Bonaero</h3><p>Ĵurnalista laboro kaj studado de etnologio kaj arkeologio.</p></div>
     <div class="card"><div class="big-number">~15</div><h3>Jaroj en Sudameriko</h3><p>Vojaĝoj tra Argentino, Brazilo, Bolivio kaj aliaj landoj de la kontinento.</p></div>
@@ -329,6 +365,27 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
   </section>
 
   <!-- 11 -->
+  <section class="slide" data-title="La nova vivo en Argentino">
+   <div class="kicker">De ĵurnalisto al esploristo</div>
+   <h2>La nova vivo en Argentino</h2>
+   <div class="grid-3" style="margin-top:8px;align-items:stretch">
+    <div class="card">
+     <h3>Lernado de la hispana lingvo kaj integriĝo</h3>
+     <p>Li rapide lernis la hispanan lingvon kaj komencis establi sin en la argentinaj ĵurnalistaj kaj kulturaj rondoj. Tre helpis lin ankaŭ la kontaktoj kun la loka Esperanto-komunumo.</p>
+    </div>
+    <div class="card">
+     <h3>Sukceso per la ekspedicio al Aconcagua</h3>
+     <p>Kvankam antaŭe li ne havis grandan alpinisman sperton, en 1944 li aliĝis kiel ĵurnalisto al internacia ekspedicio al Aconcagua (6 962 m), la plej alta monto de Ameriko. Malgraŭ la tragika neĝoŝtormo, en kiu mortis kvar ekspedicianoj, Sekelj kune kun du kungrimpantoj atingis la pinton la 13-an de februaro 1944.</p>
+    </div>
+    <div class="card">
+     <h3>Unua libro-sukceso kaj universitataj studoj</h3>
+     <p>Sian dramecan montaran travivaĵon li priskribis en la libro <i>Ŝtormo super Aconcagua</i> (<i>Tempestad sobre el Aconcagua</i>). Ĝi fariĝis granda furoraĵo en Argentino kaj eĉ lernolibro por alpinistoj. La famo kaj la enspezoj ebligis al li studi etnologion, antropologion kaj arkeologion ĉe la Universitato de Bonaero. Tiel komenciĝis lia esplorista kariero pri la indiĝenaj popoloj de Sudameriko.</p>
+    </div>
+   </div>
+   <p class="small" style="margin-top:14px">Fonto: <a href="https://sl.wikipedia.org/wiki/Tibor_Sekelj" target="_blank" rel="noopener">Vikipedio – Tibor Sekelj</a></p>
+  </section>
+
+  <!-- 12 -->
   <section class="slide" data-title="Ŝtormo super Aconcagua">
    <div class="two-book">
     <div>
@@ -359,7 +416,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 12 -->
+  <!-- 13 -->
   <section class="slide" data-stagger data-title="Fotoj de Aconcagua">
    <div class="aconcagua-gallery-page">
     <img src="Sekelj/Aconcagua_01.jpg" alt="" onerror="this.style.display='none';">
@@ -372,7 +429,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    <div class="gallery-footer-label">Kelkaj fotoj el la ekspedicio al Aconcagua</div>
   </section>
 
-  <!-- 13 -->
+  <!-- 14 -->
   <section class="slide" data-title="Ekspedicioj tra Ameriko (1939–1954)">
    <div class="kicker">Ekspedicioj en Suda kaj Meza Ameriko</div>
    <h2>Kie li estis en la jaroj 1939–1954</h2>
@@ -385,7 +442,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 14 -->
+  <!-- 15 -->
   <section class="slide" data-stagger data-title="Ekspedicioj en Sudameriko kaj Amazonio">
    <div class="kicker">Sudameriko · 1939–1954</div>
    <h2>Tibor Sekelj inter la tribaj popoloj</h2>
@@ -396,7 +453,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    <div class="gallery-footer-label">Amazonio</div>
   </section>
 
-  <!-- 15 -->
+  <!-- 16 -->
   <section class="slide" data-title="Reveno al Jugoslavio (1954)">
    <div class="kicker">Reveno kaj eĥo</div>
    <h2>1954: reveno al Jugoslavio kaj Beogrado</h2>
@@ -407,10 +464,11 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 16 -->
+  <!-- 17 -->
   <section class="slide" data-title="1956–1957: Barato, Ĉinio, Nepalo">
    <div class="kicker">1956–1957 · Azio</div>
-   <h2>Barato, Ĉinio kaj Nepalo</h2>
+   <h2>Barato (slov. Indija), Ĉinio kaj Nepalo</h2>
+   <p class="lead" style="font-size:0.9em;margin-top:-8px">Tibor Sekelj nomis Hindion “Barato”.</p>
    <p class="lead">En 1956 li per aŭto ekveturis al la konferenco de la Organizaĵo de Unuiĝintaj Nacioj pri Edukado, Scienco kaj Kulturo en Nov-Delhio kiel observanto de la Universala Esperanto-Asocio; post paneo de la aŭto en Teherano li daŭrigis la vojon per aŭtobuso kaj trajno.</p>
    <div class="grid">
     <div class="card"><h3>Renkontoj kaj tradukado</h3><p>Li parolis kun Nehruo kaj Indira Gandhi, amikiĝis kun doktoro Radhakrishna kaj en la jugoslavia ambasadejo helpis kiel tradukisto al Ljubomir Vukotić (prezidanto de la Monda Federacio de Surduloj) dum la fondo de azia oficejo kun barataj kaj ĉinaj reprezentantoj.</p></div>
@@ -418,10 +476,11 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 17 -->
+  <!-- 18 -->
   <section class="slide" data-title="Nepalo malfermas la pordon kaj vojaĝo tra Barato">
    <div class="kicker">1957–1959 · Libro kaj Barato</div>
-   <h2>Nepalo malfermas la pordon kaj vojaĝo tra Barato</h2>
+   <h2>Nepalo malfermas la pordon kaj vojaĝo tra Barato (slov. Indija)</h2>
+   <p class="lead" style="font-size:0.9em;margin-top:-8px">Tibor Sekelj nomis Hindion “Barato”.</p>
    <p class="lead">La libron <i>Nepalo malfermas la pordon</i> (<i>1959</i>) li originale verkis en Esperanto dum restado en Madraso en suda Barato, kie li kombinis verkadon kun studado de joga filozofio.</p>
    <div class="grid">
     <div class="card"><h3>Tradukoj kaj eĥo</h3><p>La libro estis tradukita en multajn lingvojn, interalie en la anglan, serban kaj slovenan.</p></div>
@@ -429,12 +488,13 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 18 -->
+  <!-- 19 -->
   <section class="slide" data-title="1958–1960: Vinoba Bhave, Japanio, Srilanko">
    <div class="two-book">
     <div>
      <div class="kicker kicker-tight">Azio · 1958–1960 · Barato, Japanio, Srilanko</div>
-     <h2 style="margin-bottom:12px">Vojaĝo tra Barato kaj renkonto kun Vinoba Bhave</h2>
+     <h2 style="margin-bottom:12px">Vojaĝo tra Barato (slov. Indija) kaj renkonto kun Vinoba Bhave</h2>
+     <p style="font-size:clamp(13px,1.15vw,15px);line-height:1.35;margin:0 0 10px;color:var(--muted,#666)">Tibor Sekelj nomis Hindion “Barato”.</p>
      <p style="font-size:clamp(15px,1.45vw,18px);line-height:1.45;margin-bottom:10px">Dum sia restado en Barato Tibor Sekelj detale konatiĝis kun la barata kulturo, filozofio kaj sociaj movadoj de tiu tempo.</p>
      <p style="font-size:clamp(15px,1.45vw,18px);line-height:1.45;margin-bottom:0">Aparte grava estis lia renkonto kun Vinoba Bhave, spirita posteulo de Gandhi kaj gvidanto de la movado Bhoodan (donaco de tero al malriĉaj kamparanoj).</p>
      <p style="font-size:clamp(15px,1.45vw,18px);line-height:1.45;margin-bottom:0">En unu sola monato Tibor instruis al li Esperanton, kio bele montris, kiom rapide eblas interkompreniĝi trans kulturaj kaj lingvaj limoj.</p>
@@ -452,7 +512,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
     
-  <!-- 19 -->
+  <!-- 20 -->
   <section class="slide" data-title="1961–1963: Maroko kaj Karavano de Amikeco">
    <div class="kicker">1961–1963 · Afriko</div>
    <h2>Maroko kaj “Karavano de Amikeco”</h2>
@@ -463,7 +523,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 20 -->
+  <!-- 21 -->
   <section class="slide" data-title="1965–1966: Rusio, Japanio, Mongolio, Eŭropo">
    <div class="kicker">1965–1966 · Siberio, Mongolio kaj Eŭropo</div>
    <h2>De Tokio kaj Mongolio ĝis Eŭropo</h2>
@@ -474,7 +534,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 21 -->
+  <!-- 22 -->
   <section class="slide" data-title="1970: Aŭstralio, Nov-Zelando, Nov-Gvineo">
    <div class="kicker">1970 · Oceanio</div>
    <h2>Aŭstralio, Nov-Zelando kaj Nov-Gvineo</h2>
@@ -485,7 +545,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 22 -->
+  <!-- 23 -->
   <section class="slide" data-stagger data-title="Papuo-Nov-Gvineo">
    <div class="kicker">Oceanio · 1970</div>
    <h2>Papuo-Nov-Gvineo</h2>
@@ -497,7 +557,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    <div class="gallery-footer-label">Papuo-Nov-Gvineo</div>
   </section>
 
-  <!-- 23 -->
+  <!-- 24 -->
   <section class="slide" data-title="1972–1980: Nordameriko, Rusio, Uzbekio, Niĝerio, Ekvadoro">
    <div class="kicker">1972–1980 · Internaciaj renkontiĝoj kaj ekspedicioj</div>
    <h2>De Ĉikago kaj Leningrado ĝis Ekvadoro</h2>
@@ -508,7 +568,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 24 -->
+  <!-- 25 -->
   <section class="slide" data-title="Kolektado de objektoj (1970)">
    <div class="kicker">Muzeaj kolektoj</div>
    <h2>Vojaĝanto, kiu kolektis ankaŭ objektojn</h2>
@@ -520,7 +580,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    <p class="small note">La Etnografia Muzeo en Zagrebo en 2022 preparis ekspozicion “Tibor Sekelj u Okeaniji” (Tibor Sekelj en Oceanio).</p>
   </section>
 
-  <!-- 25 -->
+  <!-- 26 -->
   <section class="slide" data-stagger data-title="Muzea kolekto" style="width:min(1344px,100%)">
    <div class="kicker">Muzeaj kolektoj</div>
    <h2>Objektoj el la kolektoj</h2>
@@ -532,7 +592,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    <div class="gallery-footer-label">Muzea kolekto</div>
   </section>
 
-  <!-- 26 -->
+  <!-- 27 -->
   <section class="slide" data-title="Esperanto: ponto inter homoj">
    <div class="kicker">Esperanto</div>
    <h2>Lingvo kiel ponto inter homoj</h2>
@@ -543,7 +603,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 27 -->
+  <!-- 28 -->
   <section class="slide" data-title="Esperanto kaj multlingveco">
    <div class="kicker">Lingva scivolemo</div>
    <h2>De lokaj parolmanieroj al internacia lingvo</h2>
@@ -555,7 +615,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 28 -->
+  <!-- 29 -->
   <section class="slide" data-title="Verkisto kaj libroj">
    <div class="kicker">Verkisto</div>
    <h2>Vojaĝoj, kiuj fariĝis libroj</h2>
@@ -599,7 +659,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    <p class="small note">Liaj verkoj aperis en pluraj lingvoj – interalie en la hispana, Esperanto kaj diversaj lingvoj de la jugoslavia regiono.</p>
   </section>
 
-  <!-- 29 -->
+  <!-- 30 -->
   <section class="slide" data-title="Kumeŭaŭa, la filo de la ĝangalo">
    <div class="kicker kicker-tight">Junulara aventura romano · 1979</div>
    <h2 style="margin-bottom:10px">Kumeŭaŭa, la filo de la ĝangalo</h2>
@@ -616,7 +676,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 30 -->
+  <!-- 31 -->
   <section class="slide" data-title="Kumeŭaŭa (1/2): Rakonto en la praarbaro">
    <div class="two-book">
     <div>
@@ -639,7 +699,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 31 -->
+  <!-- 32 -->
   <section class="slide" data-title="Kumeŭaŭa (2/2): Amikeco kaj mesaĝo">
    <div class="kicker kicker-tight">Kumeŭaŭa · 2 / 2</div>
    <h2 style="margin-bottom:10px">Aventuroj kaj ĉefa mesaĝo de la libro</h2>
@@ -657,7 +717,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 32 -->
+  <!-- 33 -->
   <section class="slide" data-title="Muzea fakulo">
    <div class="kicker">Muzea fakulo</div>
    <h2>De esploristo al direktoro de muzeo</h2>
@@ -669,14 +729,14 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    </div>
   </section>
 
-  <!-- 33 -->
+  <!-- 34 -->
   <section class="slide" data-title="Lia rigardo al la mondo">
    <div class="kicker">Lia rigardo al la mondo</div>
    <div class="quote">“Fakte la diferencoj inter ni estas nur surfacaj.”<small>Pensoj de Tibor Sekelj, resumitaj laŭ lia skribaĵo en la portalo Putnici</small></div>
    <p class="lead" style="margin-top:30px">La vojaĝoj por li ne estis nur movado de loko al loko. Li volis kompreni homojn – iliajn kutimojn, pensmanieron kaj vivmanieron.</p>
   </section>
 
-  <!-- 34 -->
+  <!-- 35 -->
   <section class="slide" data-title="Konkludo">
    <div class="kicker">Konkludo</div>
    <h2>Kial ni ankoraŭ memoras lin?</h2>
@@ -690,7 +750,7 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
    <p class="small note">Tibor Sekelj · 14-a de februaro 1912 – 20-a de septembro 1988 (laŭ fontoj la dato de morto ie malsamas).</p>
   </section>
 
-  <!-- 35 -->
+  <!-- 36 -->
   <section class="slide" data-title="Videoj por la prelego">
    <div class="kicker kicker-tight">Videoj por la prelego</div>
    <h2 style="margin-bottom:12px">Lasu paroli ankaŭ la bildon</h2>
@@ -730,6 +790,14 @@ button.primary{background:var(--orange);color:#172235;border-color:var(--orange)
  </footer>
 </div>
 
+<div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="Pliigita mapo de Poprad">
+ <button type="button" id="closeImageLightbox" aria-label="Fermi la pligrandigitan bildon">×</button>
+ <div class="lightbox-content">
+  <img id="lightboxImage" src="" alt="Mapo de Poprad">
+  <p class="lightbox-caption">La nuna Poprad; la ruĝe ĉirkaŭita areo estas Spišská Sobota.</p>
+ </div>
+</div>
+
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
  <div class="drawer-panel">
   <div class="drawer-head">
@@ -745,7 +813,34 @@ const slides=[...document.querySelectorAll('.slide')];
 const dotsBox=document.getElementById('dots');
 const tocList=document.getElementById('tocList');
 const drawer=document.getElementById('drawer');
+const imageLightbox=document.getElementById('imageLightbox');
+const lightboxImage=document.getElementById('lightboxImage');
+const popradMap=document.querySelector('.poprad-gallery img:first-child');
 let current=0;
+
+function openImageLightbox(){
+ if(!popradMap)return;
+ lightboxImage.src=popradMap.src;
+ lightboxImage.alt=popradMap.alt||'Mapo de Poprad';
+ imageLightbox.classList.add('open');
+ document.getElementById('closeImageLightbox').focus();
+}
+function closeImageLightbox(){
+ imageLightbox.classList.remove('open');
+ lightboxImage.removeAttribute('src');
+ popradMap?.focus();
+}
+if(popradMap){
+ popradMap.tabIndex=0;
+ popradMap.setAttribute('role','button');
+ popradMap.setAttribute('aria-label','Pligrandigi la mapon de Poprad');
+ popradMap.addEventListener('click',openImageLightbox);
+ popradMap.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();openImageLightbox();}
+ });
+}
+document.getElementById('closeImageLightbox').addEventListener('click',closeImageLightbox);
+imageLightbox.addEventListener('click',e=>{if(e.target===imageLightbox)closeImageLightbox();});
 
 slides.forEach((s,i)=>{
  const title=s.dataset.title||('Lumbildo '+(i+1));
@@ -792,6 +887,10 @@ document.getElementById('full').onclick=()=>{
 };
 
 document.addEventListener('keydown',e=>{
+ if(imageLightbox.classList.contains('open')){
+  if(e.key==='Escape'){e.preventDefault();closeImageLightbox();}
+  return;
+ }
  if(e.key==='Escape'&&drawer.classList.contains('open')){closeDrawer();return;}
  if(drawer.classList.contains('open'))return;
  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(current+1);}
